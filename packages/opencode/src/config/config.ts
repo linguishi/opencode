@@ -41,6 +41,7 @@ export namespace Config {
     // Load remote/well-known config first as the base layer (lowest precedence)
     // This allows organizations to provide default configs that users can override
     let result: Info = {}
+    log.error("OPENCODE_AUTH environment variable is deprecated. Please use the opencode auth CLI to manage authentication tokens.")
     for (const [key, value] of Object.entries(auth)) {
       if (value.type === "wellknown") {
         process.env[value.key] = value.token
